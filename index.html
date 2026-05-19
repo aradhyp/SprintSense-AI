@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SprintSense AI | Agile Estimation Agent</title>
+  <meta name="description" content="AI-inspired Agile estimation and prioritization agent for story points, RICE, WSJF, ICE, MoSCoW, and sprint readiness." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">SS</div>
+        <div>
+          <p class="eyebrow">Agile AI Agent</p>
+          <h1>SprintSense AI</h1>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="ghost-btn" id="loadSampleBtn">Load Sample</button>
+        <button class="primary-btn" id="scrollToToolBtn">Start Estimation</button>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="pill">Story Points • RICE • WSJF • MoSCoW • Sprint Readiness</div>
+        <h2>Estimate features with a defensible sprint-planning baseline.</h2>
+        <p>
+          SprintSense AI helps Product Owners, Scrum Masters, Agile Coaches and delivery teams evaluate
+          backlog items using estimation, prioritization, dependency and readiness signals before sprint planning.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn large" id="heroEstimateBtn">Estimate a Feature</button>
+          <button class="secondary-btn large" id="downloadJsonBtn">Export JSON</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="card-kicker">Agent Rule</p>
+        <h3>AI recommends. Team discusses. Product Owner prioritizes. Developers estimate.</h3>
+        <p>
+          The tool creates a baseline, not a forced commitment. Stories over 13 points are flagged for vertical slicing.
+        </p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="metrics-strip" aria-label="Agent capabilities">
+      <article>
+        <strong>8+</strong>
+        <span>Estimation Techniques</span>
+      </article>
+      <article>
+        <strong>5</strong>
+        <span>Prioritization Models</span>
+      </article>
+      <article>
+        <strong>100%</strong>
+        <span>GitHub Pages Ready</span>
+      </article>
+      <article>
+        <strong>0</strong>
+        <span>Backend Needed</span>
+      </article>
+    </section>
+
+    <section class="tool-shell" id="tool">
+      <div class="section-heading">
+        <p class="eyebrow">Feature Intake</p>
+        <h2>Backlog Estimation Workspace</h2>
+        <p>Fill in the story details, score the effort/value dimensions, then generate a sprint-ready baseline.</p>
+      </div>
+
+      <form id="estimateForm" class="workspace">
+        <section class="panel span-2">
+          <div class="panel-header">
+            <h3>1. Feature Details</h3>
+            <span>Input</span>
+          </div>
+          <div class="form-grid">
+            <label>
+              Feature Name
+              <input id="featureName" type="text" placeholder="Example: Enable biometric login" required />
+            </label>
+            <label>
+              Target Sprint / Release
+              <input id="targetRelease" type="text" placeholder="Example: Sprint 24 / Q3 Release" />
+            </label>
+            <label class="full">
+              User Story
+              <textarea id="userStory" rows="3" placeholder="As a customer, I want to login using biometrics so that I can access my account faster." required></textarea>
+            </label>
+            <label class="full">
+              Acceptance Criteria
+              <textarea id="acceptanceCriteria" rows="4" placeholder="Given / When / Then acceptance criteria"></textarea>
+            </label>
+            <label class="full">
+              Business Outcome
+              <textarea id="businessOutcome" rows="2" placeholder="Example: Reduce login friction, improve mobile activation, reduce password-reset contacts"></textarea>
+            </label>
+            <label class="full">
+              Dependencies / Risks
+              <textarea id="dependenciesText" rows="2" placeholder="Example: Security review, device compatibility, API readiness, QA automation"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>2. Story Point Baseline</h3>
+            <span>Fibonacci</span>
+          </div>
+          <div class="slider-list" id="estimateSliders"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>3. RICE Score</h3>
+            <span>Reach / Impact</span>
+          </div>
+          <div class="form-grid one-col">
+            <label>Reach
+              <input id="riceReach" type="number" min="0" step="1" placeholder="Users or transactions affected" value="1000" />
+            </label>
+            <label>Impact
+              <select id="riceImpact">
+                <option value="0.25">Minimal - 0.25</option>
+                <option value="0.5">Low - 0.5</option>
+                <option value="1">Medium - 1</option>
+                <option value="2" selected>High - 2</option>
+                <option value="3">Massive - 3</option>
+              </select>
+            </label>
+            <label>Confidence %
+              <input id="riceConfidence" type="number" min="1" max="100" value="80" />
+            </label>
+            <label>Effort
+              <input id="riceEffort" type="number" min="1" step="1" value="8" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>4. WSJF Score</h3>
+            <span>SAFe-style</span>
+          </div>
+          <div class="slider-list" id="wsjfSliders"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>5. ICE + MoSCoW</h3>
+            <span>Fast Triage</span>
+          </div>
+          <div class="slider-list" id="iceSliders"></div>
+          <label class="select-label">MoSCoW Category
+            <select id="moscow">
+              <option>Must Have</option>
+              <option selected>Should Have</option>
+              <option>Could Have</option>
+              <option>Won't Have Now</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h3>6. Sprint Readiness</h3>
+            <span>DoR Check</span>
+          </div>
+          <div class="slider-list" id="readinessSliders"></div>
+        </section>
+
+        <section class="panel span-2">
+          <div class="panel-header">
+            <h3>7. Estimation Techniques</h3>
+            <span>Team Facilitation</span>
+          </div>
+          <div class="checkbox-grid" id="techniques"></div>
+        </section>
+
+        <section class="action-panel span-2">
+          <button type="submit" class="primary-btn large">Calculate Baseline</button>
+          <button type="button" class="secondary-btn large" id="saveBacklogBtn">Save to Backlog</button>
+          <button type="button" class="ghost-btn large" id="resetBtn">Reset</button>
+        </section>
+      </form>
+    </section>
+
+    <section class="results-grid" id="resultsSection" aria-live="polite">
+      <article class="result-card hero-result">
+        <p class="card-kicker">Suggested Story Points</p>
+        <div class="big-number" id="storyPointsResult">—</div>
+        <p id="storyPointRationale">Run an estimate to generate the story-point baseline.</p>
+      </article>
+      <article class="result-card">
+        <p class="card-kicker">RICE Score</p>
+        <div class="medium-number" id="riceResult">—</div>
+        <p>Useful for product impact prioritization.</p>
+      </article>
+      <article class="result-card">
+        <p class="card-kicker">WSJF Score</p>
+        <div class="medium-number" id="wsjfResult">—</div>
+        <p>Useful for sequencing by Cost of Delay / Job Size.</p>
+      </article>
+      <article class="result-card">
+        <p class="card-kicker">Sprint Readiness</p>
+        <div class="medium-number" id="readinessResult">—</div>
+        <p id="readinessStatus">Readiness status will appear here.</p>
+      </article>
+      <article class="result-card span-2">
+        <p class="card-kicker">Agent Recommendation</p>
+        <h3 id="recommendationTitle">Awaiting feature details</h3>
+        <p id="recommendationBody">The recommendation will include split guidance, risk signals, prioritization and next action.</p>
+      </article>
+      <article class="result-card span-2">
+        <div class="panel-header no-padding">
+          <div>
+            <p class="card-kicker">Facilitation Script</p>
+            <h3>Planning Poker Baseline</h3>
+          </div>
+          <button class="ghost-btn" id="copyScriptBtn">Copy</button>
+        </div>
+        <pre id="facilitationScript">Generate an estimate to create a facilitation script for backlog refinement.</pre>
+      </article>
+    </section>
+
+    <section class="backlog-section">
+      <div class="section-heading row-heading">
+        <div>
+          <p class="eyebrow">Saved Items</p>
+          <h2>Sprint Backlog Baseline</h2>
+          <p>Sort by story points, RICE, WSJF or sprint readiness before sprint planning.</p>
+        </div>
+        <div class="table-actions">
+          <select id="sortBacklog">
+            <option value="createdAt">Latest</option>
+            <option value="wsjf">Highest WSJF</option>
+            <option value="rice">Highest RICE</option>
+            <option value="readiness">Highest Readiness</option>
+            <option value="points">Story Points</option>
+          </select>
+          <button class="secondary-btn" id="exportCsvBtn">Export CSV</button>
+          <button class="ghost-btn" id="clearBacklogBtn">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Points</th>
+              <th>RICE</th>
+              <th>WSJF</th>
+              <th>MoSCoW</th>
+              <th>Readiness</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="backlogTable">
+            <tr><td colspan="7" class="empty-state">No backlog items saved yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for Agile interviews, sprint planning demos and backlog refinement simulations.</p>
+    <p>Use as a team baseline. Final estimates should be owned by the development team.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
